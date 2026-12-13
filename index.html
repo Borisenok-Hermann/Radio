@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Калинка Радио</title>
-<meta name="app-version" content="9">
+<meta name="app-version" content="10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Калинка">
@@ -61,6 +61,14 @@ h1{margin:0;font-size:30px;line-height:1.05;letter-spacing:-.02em;font-weight:80
 @keyframes eq{0%,100%{height:25%}50%{height:100%}}
 body.playing .now .eq{display:flex}
 .ctl{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:18px}
+#nfav{flex:none;align-self:flex-start;width:48px;height:48px}
+#nfav[hidden]{display:none}
+#nfav svg{width:26px;height:26px}
+#nfav[aria-pressed=true]{background:rgba(255,255,255,.95)}
+#nfav[aria-pressed=true] svg{fill:#f2b200;stroke:#f2b200}
+#sbg{position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);z-index:6;background:rgba(241,246,246,.82);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);opacity:0;pointer-events:none;transition:opacity .2s}
+@media (prefers-color-scheme:dark){#sbg{background:rgba(11,20,23,.8)}}
+body.scrolled #sbg{opacity:1}
 .sb{width:76px;height:64px;border-radius:20px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;font-size:12px;font-weight:600}
 .sb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sb svg .f{fill:currentColor;stroke:none}
@@ -92,6 +100,7 @@ body.playing .nst .eq{display:flex}
 <div class="nowrow">
 <div class="logo" id="nowLogo">♪</div>
 <div class="info"><div id="nowName" data-t="choose">Выберите станцию</div><div class="stat"><span class="eq"><i></i><i></i><i></i></span><span id="status">Нажмите на станцию в списке</span></div></div>
+<button id="nfav" class="glass ib" data-ta="addFav" aria-label="В избранное" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button>
 </div>
 <div class="ctl">
 <button id="rnd" class="glass sb"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.3" class="f"/><circle cx="15" cy="15" r="1.3" class="f"/><circle cx="15" cy="9" r="1.3" class="f"/><circle cx="9" cy="15" r="1.3" class="f"/></svg><span data-t="rnd">Сюрприз</span></button>
@@ -102,7 +111,7 @@ body.playing .nst .eq{display:flex}
 </header>
 
 <style>
-.bar{position:-webkit-sticky;position:sticky;top:0;z-index:5;padding:calc(env(safe-area-inset-top,0px) + 10px) 0 8px;background:rgba(241,246,246,.82);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+.bar{position:-webkit-sticky;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;padding:10px 0 8px;background:rgba(241,246,246,.82);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
 @media (prefers-color-scheme:dark){.bar{background:rgba(11,20,23,.8)}}
 .wrap{max-width:640px;margin:0 auto;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
 .sbox{position:relative}
@@ -162,6 +171,7 @@ body.playing .st.on .eq{display:flex}
 <p class="ver"><button id="ver">Версия</button></p>
 </main>
 <div id="toast" role="status"></div>
+<div id="sbg"></div>
 <div id="nightv" hidden><button id="nclose" data-ta="close" aria-label="Закрыть">×</button><div id="nclock"></div><div id="ndate"></div><div class="nst"><span class="eq"><i></i><i></i><i></i></span><span id="nname"></span></div><button id="nplay" aria-label="Играть"></button></div>
 
 <script>
@@ -276,7 +286,7 @@ function setNow(){
   if(!cur)return;
   $('nowLogo').outerHTML=logo(cur).replace('class="logo ','id="nowLogo" class="logo ');
   $('nowName').textContent=cur.name;$('nname').textContent=cur.name;
-  $('play').disabled=false;
+  $('play').disabled=false;syncFav();
 }
 
 function setStatus(k){statusKey=k;$('status').textContent=T(k)}
@@ -321,7 +331,7 @@ $('list').addEventListener('click',e=>{
   if(b.classList.contains('fav')){
     const i=favs.findIndex(f=>f.stationuuid===s.stationuuid);
     if(i>=0)favs.splice(i,1);else favs.push(s);
-    save('radio.favs',favs);
+    save('radio.favs',favs);syncFav();
     if(cat==='fav'&&!$('q').value.trim()){shown=favs.slice();setMsg(favs.length?'':'emptyShort');}
     render();return;
   }
@@ -408,6 +418,21 @@ $('nclose').addEventListener('click',()=>{
 });
 $('nplay').addEventListener('click',()=>audio.paused||!audio.getAttribute('src')?play():stop());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){keepAwake();if(!$('nightv').hidden)tick()}});
+
+function syncFav(){
+  const b=$('nfav');if(!cur){b.hidden=true;return}
+  b.hidden=false;const on=favs.some(f=>f.stationuuid===cur.stationuuid);
+  b.setAttribute('aria-pressed',on);
+}
+$('nfav').addEventListener('click',()=>{
+  if(!cur)return;
+  const i=favs.findIndex(f=>f.stationuuid===cur.stationuuid);
+  if(i>=0)favs.splice(i,1);else favs.push(cur);
+  save('radio.favs',favs);syncFav();
+  if(cat==='fav'&&!$('q').value.trim()){shown=favs.slice();setMsg(favs.length?'':'emptyFav');}
+  render();
+});
+try{new IntersectionObserver(es=>document.body.classList.toggle('scrolled',!es[0].isIntersecting),{rootMargin:'-1px 0px 0px 0px'}).observe(document.querySelector('header'))}catch(e){}
 
 function applyLang(){
   document.documentElement.lang=lang;
