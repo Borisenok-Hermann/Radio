@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Калинка Радио</title>
-<meta name="app-version" content="15">
+<meta name="app-version" content="16">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Калинка">
@@ -73,17 +73,38 @@ body.scrolled #sbg{opacity:1}
 .sb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sb svg .f{fill:currentColor;stroke:none}
 .sb:active{transform:scale(.94)}
-#nightv{position:fixed;inset:0;z-index:30;background:#04080a;color:#bfe3e3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:env(safe-area-inset-top,20px) 20px env(safe-area-inset-bottom,20px);text-align:center}
+#nightv{position:fixed;inset:0;z-index:50;color:#cfe8e8;overflow:hidden;background:radial-gradient(90% 45% at 50% 36%,rgba(40,140,150,.20),rgba(40,140,150,0) 70%),radial-gradient(70% 40% at 50% 100%,rgba(255,120,90,.08),rgba(0,0,0,0) 70%),linear-gradient(180deg,#071015 0%,#03070a 60%,#020304 100%);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,20px) + 10px) 20px calc(env(safe-area-inset-bottom,16px) + 14px);text-align:center;-webkit-user-select:none;user-select:none}
 #nightv[hidden]{display:none}
-#nclock{font-size:min(30vw,150px);font-weight:200;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;opacity:.85}
-#ndate{font-size:20px;opacity:.55}
+body.night #sbg{display:none}
+#stars{position:absolute;inset:0;pointer-events:none}
+#stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.25;animation:tw 5s ease-in-out infinite}
+@keyframes tw{50%{opacity:.05}}
+.ntop{position:relative;display:flex;justify-content:space-between;align-items:center}
+.nchip{height:44px;border-radius:22px;border:1px solid rgba(207,232,232,.16);background:rgba(255,255,255,.05);color:#cfe8e8;padding:0 16px;font-size:15px;display:flex;align-items:center;gap:8px}
+.nchip.on{border-color:rgba(255,179,138,.5);color:#ffb38a}
+#nclose{width:44px;height:44px;border-radius:50%;border:1px solid rgba(207,232,232,.16);background:rgba(255,255,255,.05);color:#cfe8e8;font-size:24px;line-height:1}
+.nmid{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:opacity .6s}
+#nclock{font-size:min(29vw,150px);font-weight:200;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#d9f0ef;text-shadow:0 0 40px rgba(80,200,200,.25)}
+#nclock b{font-weight:200;animation:blink 2s steps(1) infinite}
+@keyframes blink{50%{opacity:.25}}
+#ndate{font-size:19px;color:rgba(207,232,232,.55);margin-top:4px}
 #ndate::first-letter{text-transform:uppercase}
-.nst{margin-top:34px;display:flex;align-items:center;gap:12px;opacity:.75;font-size:18px;max-width:100%}
-.nst .eq i{background:#5fc7c2}
-body.playing .nst .eq{display:flex}
-#nplay{margin-top:26px;width:72px;height:72px;border-radius:50%;border:2px solid rgba(191,227,227,.35);background:none;color:#bfe3e3;display:grid;place-items:center}
-#nplay svg{width:30px;height:30px;fill:currentColor}
-#nclose{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#bfe3e3;font-size:26px;line-height:1}
+.ncard{margin-top:44px;display:flex;align-items:center;gap:14px;padding:12px 18px 12px 12px;border-radius:24px;background:rgba(255,255,255,.04);border:1px solid rgba(207,232,232,.10);max-width:100%}
+.ncard .logo{width:56px;height:56px;border-radius:16px;font-size:24px;filter:brightness(.85)}
+.ncard .t{text-align:left;min-width:0}
+#nname{font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e4f3f3}
+.nstat{display:flex;align-items:center;gap:8px;font-size:14px;color:rgba(207,232,232,.55);margin-top:2px}
+.nstat .eq i{background:#5fc7c2}
+body.playing .nstat .eq{display:flex}
+.nctl{position:relative;display:flex;justify-content:center;align-items:center;gap:30px;transition:opacity .6s}
+.nctl button{border:0;background:none;color:#cfe8e8;display:grid;place-items:center}
+.nctl .sk{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(207,232,232,.12)}
+.nctl .sk svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#nplay{width:84px;height:84px;border-radius:50%;border:2px solid rgba(207,232,232,.3)!important;background:rgba(95,199,194,.10)!important}
+#nplay svg{width:32px;height:32px;fill:currentColor}
+.nhint{position:relative;margin-top:16px;font-size:13px;color:rgba(207,232,232,.35);transition:opacity .6s}
+#nightv.dim .nmid,#nightv.dim .nctl,#nightv.dim .ntop{opacity:.28}
+#nightv.dim .nhint{opacity:0}
 #play{width:84px;height:84px;border-radius:50%;border:0;background:#fff;color:var(--red);display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,30,40,.35);transition:transform .15s}
 #play:active{transform:scale(.93)}
 #play svg{width:38px;height:38px;fill:currentColor}
@@ -226,7 +247,13 @@ body.playing .st.on .eq{display:flex}
 <small data-t="via">über PayPal</small>
 </section>
 </div></div>
-<div id="nightv" hidden><button id="nclose" data-ta="close" aria-label="Закрыть">×</button><div id="nclock"></div><div id="ndate"></div><div class="nst"><span class="eq"><i></i><i></i><i></i></span><span id="nname"></span></div><button id="nplay" aria-label="Играть"></button></div>
+<div id="nightv" hidden><div id="stars"></div>
+<div class="ntop"><button class="nchip" id="ntimer"><span>☾</span><span id="ntl"></span></button><button id="nclose" data-ta="close" aria-label="Закрыть">×</button></div>
+<div class="nmid" id="nmid"><div id="nclock"></div><div id="ndate"></div>
+<div class="ncard"><div class="logo" id="nlogo">♪</div><div class="t"><div id="nname"></div><div class="nstat"><span class="eq"><i></i><i></i><i></i></span><span id="nstatus"></span></div></div></div></div>
+<div class="nctl"><button class="sk" id="nprev" aria-label="‹"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="nplay" aria-label="Играть"></button><button class="sk" id="nnext" aria-label="›"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="nhint" data-t="dimHint"></div>
+</div>
 
 <script>
 {
@@ -235,13 +262,13 @@ const L={ru:{title:'Калинка',share:'Поделиться',upd:'Обнов
 use:[['Станция','Нажмите на станцию в списке — она сразу заиграет.'],['★','Звёздочка добавляет станцию в избранное.'],['Сюрприз','Включает случайную популярную станцию.'],['Ночь','Большие часы для тумбочки, экран не гаснет.'],['☾','Таймер сна: нажимайте несколько раз — 15, 30, 60 или 90 минут.'],['DE / RU','Переключает язык.'],['↻','Проверяет обновления.']],
 shareText:'Калинка — русское радио без рекламы. Откройте ссылку в Safari и нажмите «Поделиться» → «На экран „Домой“».',tapPlay:'Нажмите ▶, чтобы слушать',
 a0:'Привет, я Деннис',a1:'Владелец мастерской Hermann\'S Repair в Бремене. Днём я ремонтирую телефоны, планшеты и другую технику, чтобы ваши устройства служили дольше, а не оказывались на свалке.',a2:'По вечерам я создаю собственные приложения и небольшие игры — всё сам, ради удовольствия и из любви к мастерству.',a3:'Чашкой кофе ты поддерживаешь именно это: новые инструменты и запчасти для мастерской и больше времени для моих проектов. Спасибо, что ты с нами!',coffee:'Угостить чашечкой кофе',via:'через PayPal',
-catsBtn:'Станции',infoSmall:'Инструкция',infoBtn:'О приложении',catsTitle:'Станции и поиск',rnd:'Сюрприз',night:'Ночь',close:'Закрыть',fadeNote:'',
+catsBtn:'Станции',infoSmall:'Инструкция',infoBtn:'О приложении',catsTitle:'Станции и поиск',dimHint:'Коснитесь экрана, чтобы приглушить',timerShort:'Таймер',rnd:'Сюрприз',night:'Ночь',close:'Закрыть',fadeNote:'',
 cats:{fav:'★ Избранное',top:'Популярные',retro:'Ретро',pop:'Поп',chanson:'Шансон',rock:'Рок',classical:'Классика',jazz:'Джаз',news:'Новости',kz:'Казахстан',by:'Беларусь',de:'Германия'}},
 de:{title:'Kalinka',share:'Teilen',upd:'Aktualisieren',timer:'Schlaf-Timer',other:'Русский',updAvail:'Neue Version verfügbar',updNow:'Aktualisieren',choose:'Sender auswählen',tapList:'Tippe auf einen Sender in der Liste',play:'Abspielen',stop:'Stopp',search:'Sender suchen',ver:'Version',radio:'Radio',addFav:'Zu Favoriten',emptyFav:'Noch leer. Tippe beim Sender auf den Stern, um ihn zu den Favoriten hinzuzufügen.',emptyShort:'Noch leer.',none:'Nichts gefunden.',offline:'Keine Internetverbindung. Bitte später erneut versuchen.',connecting:'Verbinde…',failed:'Konnte nicht starten. Probiere einen anderen Sender.',stopped:'Gestoppt',onair:'Läuft',loading:'Lädt…',unavailable:'Sender nicht erreichbar. Wähle einen anderen.',min:'Min',timerOff:'Timer aus',latest:'Neueste Version installiert',noNet:'Keine Internetverbindung',copied:'Link kopiert',instQ:'Kalinka als App installieren',instHow:'Wie?',howto:'Anleitung: Installieren & Bedienen',hTitle:'So funktioniert Kalinka',hLead:'Kostenloses russisches Radio ohne Werbung. Die Installation dauert unter einer Minute.',hIos:'Installieren auf dem iPhone',i1:'Link in Safari öffnen.',i2:'Unten auf „Teilen“ tippen (Quadrat mit Pfeil nach oben).',i3:'„Zum Home-Bildschirm“ auswählen.',i4:'Auf „Hinzufügen“ tippen – Kalinka erscheint wie eine normale App.',hAnd:'Installieren auf Android',d1:'Link im Browser öffnen.',d2:'Oben rechts auf das Menü (⋮) tippen.',d3:'„Zum Startbildschirm hinzufügen“ oder „App installieren“ wählen.',hUse:'Bedienung',hShare:'An Freunde schicken',
 use:[['Sender','Sender in der Liste antippen – er läuft sofort.'],['★','Der Stern speichert den Sender als Favorit.'],['Überrasch mich','Spielt einen zufälligen beliebten Sender.'],['Nacht','Große Uhr für den Nachttisch, der Bildschirm bleibt an.'],['☾','Schlaf-Timer: mehrmals tippen für 15, 30, 60 oder 90 Minuten.'],['DE / RU','Wechselt die Sprache.'],['↻','Sucht nach Updates.']],
 shareText:'Kalinka – russisches Radio ohne Werbung. Link in Safari öffnen und auf „Teilen“ → „Zum Home-Bildschirm“ tippen.',tapPlay:'Tippe auf ▶ zum Hören',
 a0:'Hi, ich bin Dennis',a1:'Inhaber von Hermann\'S Repair in Bremen. Tagsüber repariere ich Handys, Tablets und Co., damit eure Geräte länger leben statt im Müll zu landen.',a2:'Abends baue ich eigene Apps und kleine Spiele – alles allein, aus Spaß und Leidenschaft fürs Tüfteln.',a3:'Mit einem Kaffee unterstützt du genau das: neue Werkzeuge und Ersatzteile für die Werkstatt und mehr Zeit für meine Projekte. Danke, dass du dabei bist!',coffee:'Kaffee spendieren',via:'über PayPal',
-catsBtn:'Sender',infoSmall:'Anleitung',infoBtn:'Über die App',catsTitle:'Sender & Suche',rnd:'Überrasch mich',night:'Nacht',close:'Schließen',
+catsBtn:'Sender',infoSmall:'Anleitung',infoBtn:'Über die App',catsTitle:'Sender & Suche',dimHint:'Bildschirm antippen zum Abdunkeln',timerShort:'Timer',rnd:'Überrasch mich',night:'Nacht',close:'Schließen',
 cats:{fav:'★ Favoriten',top:'Beliebt',retro:'Retro',pop:'Pop',chanson:'Chanson',rock:'Rock',classical:'Klassik',jazz:'Jazz',news:'Nachrichten',kz:'Kasachstan',by:'Belarus',de:'Deutschland'}}};
 const CATS=['fav','top','retro','pop','chanson','rock','classical','kz','by','de','jazz','news'];
 const HTTPS=location.protocol==='https:';
@@ -350,7 +377,7 @@ function setNow(){
   $('play').disabled=false;syncFav();
 }
 
-function setStatus(k){statusKey=k;$('status').textContent=T(k)}
+function setStatus(k){statusKey=k;$('status').textContent=T(k);$('nstatus').textContent=T(k)}
 function setMsg(k){msgKey=k;$('msg').textContent=k?T(k):''}
 function setBtn(playing){$('nplay')&&($('nplay').innerHTML=playing?ICON_STOP:ICON_PLAY);document.body.classList.toggle('playing',playing&&!audio.paused);$('play').innerHTML=playing?ICON_STOP:ICON_PLAY;$('play').setAttribute('aria-label',T(playing?'stop':'play'))}
 
@@ -361,7 +388,7 @@ function media(){
 }
 
 function play(s){
-  if(s){cur=s;save('radio.last',s);setNow();render();
+  if(s){cur=s;save('radio.last',s);setNow();render();if(!$('nightv').hidden)syncNight();
     fetch(MIRRORS[0]+'/json/url/'+s.stationuuid).catch(()=>{});}
   if(!cur)return;
   audio.src=cur.url;
@@ -380,8 +407,7 @@ if('mediaSession' in navigator){
   navigator.mediaSession.setActionHandler('play',()=>play());
   navigator.mediaSession.setActionHandler('pause',stop);
   try{navigator.mediaSession.setActionHandler('stop',stop)}catch(e){}
-  const step=d=>{const l=favs.length?favs:shown;if(!l.length)return;let i=l.findIndex(x=>cur&&x.stationuuid===cur.stationuuid);play(l[(i+d+l.length)%l.length])};
-  try{navigator.mediaSession.setActionHandler('nexttrack',()=>step(1));navigator.mediaSession.setActionHandler('previoustrack',()=>step(-1))}catch(e){}
+  try{navigator.mediaSession.setActionHandler('nexttrack',()=>stepSt(1));navigator.mediaSession.setActionHandler('previoustrack',()=>stepSt(-1))}catch(e){}
 }
 
 $('play').addEventListener('click',()=>audio.paused||!audio.getAttribute('src')?play():stop());
@@ -409,7 +435,7 @@ $('timer').addEventListener('click',()=>{
   timerMin=STEPS[(STEPS.indexOf(timerMin)+1)%STEPS.length];
   clearTimeout(timerId);clearInterval(fadeStop.iv);try{audio.volume=1}catch(e){}
   $('tl').textContent=timerMin||'';$('timer').classList.toggle('on',!!timerMin);
-  toast(timerMin?'☾ '+timerMin+' '+T('min'):T('timerOff'));
+  toast(timerMin?'☾ '+timerMin+' '+T('min'):T('timerOff'));nTimer();
   if(timerMin)timerId=setTimeout(fadeStop,Math.max(0,timerMin*60000-60000));
 });
 
@@ -442,7 +468,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdat
 if(location.protocol.startsWith('http'))checkUpdate(false);
 
 function canVol(){try{const v=audio.volume;audio.volume=.5;const ok=audio.volume===.5;audio.volume=v;return ok}catch(e){return false}}
-function endTimer(){timerMin=0;$('tl').textContent='';$('timer').classList.remove('on')}
+function endTimer(){timerMin=0;$('tl').textContent='';$('timer').classList.remove('on');nTimer()}
 function fadeStop(){
   if(audio.paused||!canVol()){timerId=setTimeout(()=>{stop();endTimer()},canVol()?0:60000);return}
   let n=0;const steps=60;
@@ -464,22 +490,34 @@ $('rnd').addEventListener('click',async()=>{
 // night mode
 let wake=null,clockIv=null;
 async function keepAwake(){try{if('wakeLock' in navigator&&!$('nightv').hidden)wake=await navigator.wakeLock.request('screen')}catch(e){}}
-function tick(){
-  const d=new Date();
-  $('nclock').textContent=d.toLocaleTimeString(lang==='ru'?'ru-RU':'de-DE',{hour:'2-digit',minute:'2-digit'});
-  $('ndate').textContent=d.toLocaleDateString(lang==='ru'?'ru-RU':'de-DE',{weekday:'long',day:'numeric',month:'long'});
+function stepSt(d){const l=favs.length?favs:shown;if(!l.length)return;let i=l.findIndex(x=>cur&&x.stationuuid===cur.stationuuid);play(l[(i+d+l.length)%l.length]);syncNight()}
+function nTimer(){$('ntl').textContent=timerMin?timerMin+' '+T('min'):T('timerShort');$('ntimer').classList.toggle('on',!!timerMin)}
+function syncNight(){
+  $('nname').textContent=cur?cur.name:T('choose');
+  if(cur)$('nlogo').outerHTML=logo(cur).replace('class="logo ','id="nlogo" class="logo ');
+  $('nstatus').textContent=T(statusKey);nTimer();
 }
+function tick(){
+  const d=new Date(),loc=lang==='ru'?'ru-RU':'de-DE';
+  const p=d.toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'}).split(':');
+  $('nclock').innerHTML=esc(p[0])+'<b>:</b>'+esc(p[1]||'');
+  $('ndate').textContent=d.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long'});
+}
+(()=>{let h='';for(let i=0;i<46;i++){h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*62).toFixed(1)}%;animation-delay:-${(Math.random()*5).toFixed(1)}s;opacity:${(.1+Math.random()*.35).toFixed(2)}"></i>`}$('stars').innerHTML=h})();
 $('night').addEventListener('click',()=>{
-  $('nightv').hidden=false;$('nname').textContent=cur?cur.name:T('choose');
-  tick();clockIv=setInterval(tick,5000);keepAwake();
-  document.querySelector('meta[name=theme-color]').content='#04080a';
+  $('nightv').hidden=false;$('nightv').classList.remove('dim');document.body.classList.add('night');
+  syncNight();tick();clockIv=setInterval(tick,5000);keepAwake();
+  document.querySelector('meta[name=theme-color]').content='#071015';
 });
 $('nclose').addEventListener('click',()=>{
-  $('nightv').hidden=true;clearInterval(clockIv);
+  $('nightv').hidden=true;clearInterval(clockIv);document.body.classList.remove('night');
   try{wake&&wake.release()}catch(e){}wake=null;
   document.querySelector('meta[name=theme-color]').content='#0a3d52';
 });
 $('nplay').addEventListener('click',()=>audio.paused||!audio.getAttribute('src')?play():stop());
+$('nprev').addEventListener('click',()=>stepSt(-1));$('nnext').addEventListener('click',()=>stepSt(1));
+$('ntimer').addEventListener('click',()=>$('timer').click());
+$('nightv').addEventListener('click',e=>{if(e.target.closest('button'))return;$('nightv').classList.toggle('dim')});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){keepAwake();if(!$('nightv').hidden)tick()}});
 
 function syncFav(){
@@ -526,7 +564,7 @@ function applyLang(){
   $('ver').textContent=T('ver')+' '+VERSION;
   $('status').textContent=T(statusKey);if(msgKey)$('msg').textContent=T(msgKey);
   $('play').setAttribute('aria-label',T(audio.paused?'play':'stop'));
-  renderTabs();render();renderUse();if(!$('nightv').hidden)tick();
+  renderTabs();render();renderUse();if(!$('nightv').hidden){tick();syncNight()}
 }
 $('lang').addEventListener('click',()=>{lang=lang==='ru'?'de':'ru';save('radio.lang',lang);applyLang()});
 applyLang();
