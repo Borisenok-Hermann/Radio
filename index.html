@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Калинка Радио</title>
-<meta name="app-version" content="24">
+<meta name="app-version" content="25">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Калинка">
@@ -209,6 +209,8 @@ body.playing .st.on .eq{display:flex}
 .top,#updbar,.now,.wrap{max-width:980px}
 }
 @media (min-width:1200px){#list{grid-auto-columns:calc((100% - 28px)/3)}}
+#nclose,.xclose,#inst .x{padding:0;display:grid;place-items:center}
+.xi{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .about{margin-top:34px;background:var(--card);border-radius:26px;padding:22px 20px 18px;box-shadow:var(--shadow);text-align:center}
 .about h2{margin:0 0 10px;font-size:24px;line-height:1.15;letter-spacing:-.01em}
 .about p{margin:0 0 12px;font-size:16px;color:var(--mute);text-align:left}
@@ -225,7 +227,7 @@ body.playing .st.on .eq{display:flex}
 </style>
 
 <main class="wrap">
-<div id="inst" hidden><span data-t="instQ">Установите Калинку как приложение</span><button class="go" data-t="instHow">Как?</button><button class="x" aria-label="×">×</button></div>
+<div id="inst" hidden><span data-t="instQ">Установите Калинку как приложение</span><button class="go" data-t="instHow">Как?</button><button class="x" aria-label="×"><svg class="xi" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <ul id="list"></ul>
 <p class="msg" id="msg"></p>
 <div class="more">
@@ -237,13 +239,13 @@ body.playing .st.on .eq{display:flex}
 <div id="toast" role="status"></div>
 <div id="sbg"></div>
 <div id="cats" class="ov" hidden><div class="sheet" role="dialog" aria-modal="true">
-<div class="shd"><div><h2 data-t="catsTitle">Станции и поиск</h2></div><button class="xclose" data-close="cats" data-ta="close" aria-label="Закрыть">×</button></div>
+<div class="shd"><div><h2 data-t="catsTitle">Станции и поиск</h2></div><button class="xclose" data-close="cats" data-ta="close" aria-label="Закрыть"><svg class="xi" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="sbox"><svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 0 1 5.6 11.2l4.6 4.6-1.4 1.4-4.6-4.6A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
 <input class="search" id="q" type="search" placeholder="Поиск станции" data-tp="search" autocomplete="off" autocorrect="off" enterkeyhint="search"></div>
 <div class="tabs" id="tabs"></div>
 </div></div>
 <div id="help" class="ov" hidden><div class="sheet" role="dialog" aria-modal="true">
-<div class="shd"><div><h2 data-t="hTitle">Как пользоваться Калинкой</h2><p class="lead" data-t="hLead">Бесплатное русское радио без рекламы. Установка займёт меньше минуты.</p></div><button id="hclose" class="xclose" data-close="help" data-ta="close" aria-label="Закрыть">×</button></div>
+<div class="shd"><div><h2 data-t="hTitle">Как пользоваться Калинкой</h2><p class="lead" data-t="hLead">Бесплатное русское радио без рекламы. Установка займёт меньше минуты.</p></div><button id="hclose" class="xclose" data-close="help" data-ta="close" aria-label="Закрыть"><svg class="xi" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <h3 data-t="hIos">Установка на iPhone</h3><ol><li data-t="i1">Откройте ссылку в Safari.</li><li data-t="i2">Нажмите внизу кнопку «Поделиться» (квадрат со стрелкой вверх).</li><li data-t="i3">Выберите «На экран „Домой“».</li><li data-t="i4">Нажмите «Добавить» — Калинка появится как обычное приложение.</li></ol>
 <h3 data-t="hAnd">Установка на Android</h3><ol><li data-t="d1">Откройте ссылку в браузере.</li><li data-t="d2">Нажмите меню (⋮) вверху справа.</li><li data-t="d3">Выберите «Добавить на главный экран» или «Установить приложение».</li></ol>
 <h3 data-t="hUse">Как пользоваться</h3><ul id="uselist"><li><b>Станция</b><span>Нажмите на станцию в списке — она сразу заиграет.</span></li><li><b>★</b><span>Звёздочка добавляет станцию в избранное.</span></li><li><b>Сюрприз</b><span>Включает случайную популярную станцию.</span></li><li><b>Ночь</b><span>Большие часы для тумбочки, экран не гаснет.</span></li><li><b>☾</b><span>Таймер сна: нажимайте несколько раз — 15, 30, 60 или 90 минут.</span></li><li><b>DE / RU</b><span>Переключает язык.</span></li><li><b>↻</b><span>Проверяет обновления.</span></li></ul>
@@ -258,7 +260,7 @@ body.playing .st.on .eq{display:flex}
 </section>
 </div></div>
 <div id="nightv" hidden><div id="stars"></div>
-<div class="ntop"><button class="nchip" id="ntimer"><span>☾</span><span id="ntl"></span></button><button id="nclose" data-ta="close" aria-label="Закрыть">×</button></div>
+<div class="ntop"><button class="nchip" id="ntimer"><span>☾</span><span id="ntl"></span></button><button id="nclose" data-ta="close" aria-label="Закрыть"><svg class="xi" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="nmid" id="nmid"><div id="nclock"></div><div id="ndate"></div>
 <div class="ncard"><div class="logo" id="nlogo">♪</div><div class="t"><div id="nname"></div><div class="nstat"><span class="eq"><i></i><i></i><i></i></span><span id="nstatus"></span></div></div></div></div>
 <div class="nctl"><button class="sk" id="nprev" aria-label="‹"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="nplay" aria-label="Играть"></button><button class="sk" id="nnext" aria-label="›"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
