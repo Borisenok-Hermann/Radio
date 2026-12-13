@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Калинка Радио</title>
-<meta name="app-version" content="11">
+<meta name="app-version" content="12">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Калинка">
@@ -123,20 +123,22 @@ body.playing .nst .eq{display:flex}
 .tabs button{flex:none;border:0;background:var(--card);box-shadow:var(--shadow);border-radius:22px;padding:0 18px;height:44px;font-size:16px;font-weight:500}
 .tabs button[aria-pressed=true]{background:var(--red);color:#fff;font-weight:700}
 main{padding-top:8px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 34px)}
-#list{list-style:none;margin:0;padding:0}
-#list li+li{margin-top:10px}
-.st{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:22px;padding:10px 6px 10px 10px;box-shadow:var(--shadow);border:2px solid transparent;transition:transform .12s}
-.st:active{transform:scale(.985)}
+#list{list-style:none;margin:0 -14px;padding:4px 14px 14px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:150px;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#list::-webkit-scrollbar{display:none}
+#list.one{grid-template-rows:auto}
+.st{position:relative;display:flex;flex-direction:column;background:var(--card);border-radius:24px;padding:10px;box-shadow:var(--shadow);border:2px solid transparent;scroll-snap-align:start;transition:transform .12s}
+.st:active{transform:scale(.97)}
 .st.on{border-color:var(--red)}
-.st .pick{flex:1;display:flex;align-items:center;gap:14px;border:0;background:none;text-align:left;padding:0;min-height:60px}
-.st .logo{box-shadow:inset 0 0 0 1px var(--line)}
-.st .name{font-size:18px;font-weight:650;line-height:1.25;overflow-wrap:anywhere}
-.st .tags{font-size:14px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st .eq{height:14px;margin-left:auto}
+.st .pick{display:flex;flex-direction:column;align-items:stretch;gap:9px;border:0;background:none;text-align:left;padding:0}
+.st .logo{width:100%;height:auto;aspect-ratio:1/1;border-radius:18px;font-size:52px;box-shadow:inset 0 0 0 1px var(--line)}
+.st .logo img{padding:10px}
+.st .name{font-size:16px;font-weight:700;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.st .tags{font-size:13px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st .eq{position:absolute;left:20px;top:112px;height:16px}
 body.playing .st.on .eq{display:flex}
 .st.on .eq i{background:var(--red)}
-.fav{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:none;display:grid;place-items:center}
-.fav svg{width:28px;height:28px;fill:none;stroke:var(--mute);stroke-width:1.8}
+.fav{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.88);box-shadow:0 2px 8px rgba(0,0,0,.15);display:grid;place-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fav svg{width:24px;height:24px;fill:none;stroke:#5f7277;stroke-width:1.8}
 .fav[aria-pressed=true] svg{fill:#f2b200;stroke:#f2b200}
 #inst{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:20px;padding:12px 10px 12px 16px;box-shadow:var(--shadow);margin:6px 0 12px;border:2px solid var(--red)}
 #inst[hidden]{display:none}
@@ -161,6 +163,10 @@ body.playing .st.on .eq{display:flex}
 #hclose{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--shadow);font-size:24px;color:var(--ink)}
 .hs{display:flex;gap:10px;margin-top:20px}
 .hs button{flex:1;height:52px;border-radius:18px;border:0;background:var(--red);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px}
+.nav{display:flex;justify-content:center;gap:16px;margin-top:2px}
+.nav button{width:56px;height:44px;border-radius:22px;border:0;background:var(--card);box-shadow:var(--shadow);color:var(--red);display:grid;place-items:center}
+.nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav[hidden]{display:none}
 .about{margin-top:34px;background:var(--card);border-radius:26px;padding:22px 20px 18px;box-shadow:var(--shadow);text-align:center}
 .about h2{margin:0 0 10px;font-size:24px;line-height:1.15;letter-spacing:-.01em}
 .about p{margin:0 0 12px;font-size:16px;color:var(--mute);text-align:left}
@@ -172,7 +178,7 @@ body.playing .st.on .eq{display:flex}
 .about small{color:var(--mute);font-size:13px}
 .msg{text-align:center;color:var(--mute);padding:34px 16px;font-size:17px}
 .msg:empty{display:none}
-.skel{height:80px;border-radius:22px;background:var(--card);box-shadow:var(--shadow);opacity:.6;animation:pulse 1.2s ease-in-out infinite}
+.skel{height:218px;border-radius:24px;background:var(--card);box-shadow:var(--shadow);opacity:.6;animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.3}}
 </style>
 <div class="bar"><div class="wrap">
@@ -183,6 +189,7 @@ body.playing .st.on .eq{display:flex}
 <main class="wrap">
 <div id="inst" hidden><span data-t="instQ">Установите Калинку как приложение</span><button class="go" data-t="instHow">Как?</button><button class="x" aria-label="×">×</button></div>
 <ul id="list"></ul>
+<div class="nav" id="nav"><button id="prev" aria-label="‹"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="›"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <p class="msg" id="msg"></p>
 <button class="helpbtn" id="helpbtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg><span data-t="howto">Как установить и пользоваться</span></button>
 <section class="about" aria-label="Über mich">
@@ -292,12 +299,14 @@ function renderTabs(){
 
 function render(){
   const isFav=id=>favs.some(f=>f.stationuuid===id);
+  $('list').classList.toggle('one',shown.length<=4);$('nav').hidden=shown.length<=4;
   $('list').innerHTML=shown.map((s,i)=>`<li class="st${cur&&cur.stationuuid===s.stationuuid?' on':''}">
 <button class="pick" data-i="${i}">${logo(s)}<div><div class="name">${esc(s.name)}</div><div class="tags">${esc(s.tags.split(',').filter(Boolean).slice(0,3).join(' · ')||T('radio'))}</div></div><span class="eq"><i></i><i></i><i></i></span></button>
 <button class="fav" data-i="${i}" aria-label="${T('addFav')}" aria-pressed="${isFav(s.stationuuid)}"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" stroke-linejoin="round"/></svg></button></li>`).join('');
 }
 
 async function show(){
+  $('list').scrollLeft=0;
   const q=$('q').value.trim();
   renderTabs();
   if(!q&&cat==='fav'){
@@ -482,6 +491,10 @@ $('hclose').addEventListener('click',closeHelp);
 $('help').addEventListener('click',e=>{if(e.target.id==='help')closeHelp()});
 $('hshare').addEventListener('click',doShare);
 function renderUse(){const u=$('uselist');u.textContent='';for(const [k,v] of T('use')){const li=document.createElement('li');const b=document.createElement('b');b.textContent=k;const s=document.createElement('span');s.textContent=v;li.append(b,s);u.append(li)}}
+
+const page=d=>{const l=$('list');l.scrollBy({left:d*(l.clientWidth-40),behavior:'smooth'})};
+$('prev').addEventListener('click',()=>page(-1));$('next').addEventListener('click',()=>page(1));
+$('list').addEventListener('keydown',e=>{if(e.key==='ArrowRight')page(1);if(e.key==='ArrowLeft')page(-1)});
 
 function applyLang(){
   document.documentElement.lang=lang;
