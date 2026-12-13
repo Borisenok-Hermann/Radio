@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Калинка Радио</title>
-<meta name="app-version" content="18">
+<meta name="app-version" content="19">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Калинка">
@@ -91,7 +91,12 @@ body.night #sbg{display:none}
 #ndate{font-size:19px;color:rgba(207,232,232,.55);margin-top:4px}
 #ndate::first-letter{text-transform:uppercase}
 .ncard{margin-top:44px;display:flex;align-items:center;gap:14px;padding:12px 18px 12px 12px;border-radius:24px;background:rgba(255,255,255,.04);border:1px solid rgba(207,232,232,.10);max-width:100%}
-.ncard .logo{width:56px;height:56px;border-radius:16px;font-size:24px;filter:brightness(.85)}
+.ncard .logo{width:68px;height:68px;border-radius:18px;font-size:28px;opacity:.92;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 8px 24px rgba(0,0,0,.55),0 0 30px rgba(95,199,194,.12)}
+.ncard .logo img{top:0;left:0;width:100%;height:100%}
+.ncard{padding:10px 20px 10px 10px;gap:16px}
+#nname{font-size:19px}
+body.night header,body.night main{visibility:hidden}
+body.night .glass{-webkit-backdrop-filter:none;backdrop-filter:none}
 .ncard .t{text-align:left;min-width:0}
 #nname{font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e4f3f3}
 .nstat{display:flex;align-items:center;gap:8px;font-size:14px;color:rgba(207,232,232,.55);margin-top:2px}
