@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Калинка Радио</title>
-<meta name="app-version" content="22">
+<meta name="app-version" content="23">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Калинка">
@@ -263,7 +263,7 @@ body.playing .st.on .eq{display:flex}
 <script>
 function showErr(x){try{const m=(x&&(x.message||x.reason&&x.reason.message))||String(x);let b=document.getElementById('errbar');if(!b){b=document.createElement('div');b.id='errbar';b.style.cssText='position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:99;background:#b3261e;color:#fff;padding:10px 14px;border-radius:14px;font:13px/1.35 -apple-system,sans-serif';b.onclick=()=>b.remove();document.body.appendChild(b)}b.textContent='Fehler: '+m}catch(e){}}
 window.addEventListener('error',e=>showErr(e.error||e.message));
-{
+(function(){
 const MIRRORS=['https://de1.api.radio-browser.info','https://de2.api.radio-browser.info','https://fi1.api.radio-browser.info','https://all.api.radio-browser.info'];
 const L={ru:{title:'Калинка',share:'Поделиться',upd:'Обновить',timer:'Таймер сна',other:'Deutsch',updAvail:'Доступна новая версия',updNow:'Обновить',choose:'Выберите станцию',tapList:'Нажмите на станцию в списке',play:'Играть',stop:'Стоп',search:'Поиск станции',ver:'Версия',radio:'радио',addFav:'В избранное',emptyFav:'Здесь пока пусто. Нажмите на звёздочку у станции, чтобы добавить её в избранное.',emptyShort:'Здесь пока пусто.',none:'Ничего не найдено.',offline:'Нет связи с интернетом. Попробуйте ещё раз позже.',connecting:'Подключение…',failed:'Не удалось включить. Попробуйте другую станцию.',stopped:'Остановлено',onair:'В эфире',loading:'Загрузка…',unavailable:'Станция недоступна. Выберите другую.',min:'мин',timerOff:'Таймер выключен',latest:'Установлена последняя версия',noNet:'Нет связи с интернетом',copied:'Ссылка скопирована',instQ:'Установите Калинку как приложение',instHow:'Как?',howto:'Как установить и пользоваться',hTitle:'Как пользоваться Калинкой',hLead:'Бесплатное русское радио без рекламы. Установка займёт меньше минуты.',hIos:'Установка на iPhone',i1:'Откройте ссылку в Safari.',i2:'Нажмите внизу кнопку «Поделиться» (квадрат со стрелкой вверх).',i3:'Выберите «На экран „Домой“».',i4:'Нажмите «Добавить» — Калинка появится как обычное приложение.',hAnd:'Установка на Android',d1:'Откройте ссылку в браузере.',d2:'Нажмите меню (⋮) вверху справа.',d3:'Выберите «Добавить на главный экран» или «Установить приложение».',hUse:'Как пользоваться',hShare:'Отправить другу',
 use:[['Станция','Нажмите на станцию в списке — она сразу заиграет.'],['★','Звёздочка добавляет станцию в избранное.'],['Сюрприз','Включает случайную популярную станцию.'],['Ночь','Большие часы для тумбочки, экран не гаснет.'],['☾','Таймер сна: нажимайте несколько раз — 15, 30, 60 или 90 минут.'],['DE / RU','Переключает язык.'],['↻','Проверяет обновления.']],
@@ -579,7 +579,7 @@ setBtn(false);
 if(cur){setNow();setStatus('tapPlay')}
 show();
 setTimeout(loadTop,1500);
-}
+})();
 </script>
 </body>
 </html>
