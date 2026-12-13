@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Калинка Радио</title>
-<meta name="app-version" content="21">
+<meta name="app-version" content="22">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Калинка">
@@ -232,17 +232,17 @@ body.playing .st.on .eq{display:flex}
 <div id="toast" role="status"></div>
 <div id="sbg"></div>
 <div id="cats" class="ov" hidden><div class="sheet" role="dialog" aria-modal="true">
-<div class="shd"><div><h2 data-t="catsTitle"></h2></div><button class="xclose" data-close="cats" data-ta="close" aria-label="Закрыть">×</button></div>
+<div class="shd"><div><h2 data-t="catsTitle">Станции и поиск</h2></div><button class="xclose" data-close="cats" data-ta="close" aria-label="Закрыть">×</button></div>
 <div class="sbox"><svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 0 1 5.6 11.2l4.6 4.6-1.4 1.4-4.6-4.6A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
 <input class="search" id="q" type="search" placeholder="Поиск станции" data-tp="search" autocomplete="off" autocorrect="off" enterkeyhint="search"></div>
 <div class="tabs" id="tabs"></div>
 </div></div>
 <div id="help" class="ov" hidden><div class="sheet" role="dialog" aria-modal="true">
-<div class="shd"><div><h2 data-t="hTitle"></h2><p class="lead" data-t="hLead"></p></div><button id="hclose" class="xclose" data-close="help" data-ta="close" aria-label="Закрыть">×</button></div>
-<h3 data-t="hIos"></h3><ol><li data-t="i1"></li><li data-t="i2"></li><li data-t="i3"></li><li data-t="i4"></li></ol>
-<h3 data-t="hAnd"></h3><ol><li data-t="d1"></li><li data-t="d2"></li><li data-t="d3"></li></ol>
-<h3 data-t="hUse"></h3><ul id="uselist"></ul>
-<div class="hs"><button id="hshare"><svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span data-t="hShare"></span></button></div>
+<div class="shd"><div><h2 data-t="hTitle">Как пользоваться Калинкой</h2><p class="lead" data-t="hLead">Бесплатное русское радио без рекламы. Установка займёт меньше минуты.</p></div><button id="hclose" class="xclose" data-close="help" data-ta="close" aria-label="Закрыть">×</button></div>
+<h3 data-t="hIos">Установка на iPhone</h3><ol><li data-t="i1">Откройте ссылку в Safari.</li><li data-t="i2">Нажмите внизу кнопку «Поделиться» (квадрат со стрелкой вверх).</li><li data-t="i3">Выберите «На экран „Домой“».</li><li data-t="i4">Нажмите «Добавить» — Калинка появится как обычное приложение.</li></ol>
+<h3 data-t="hAnd">Установка на Android</h3><ol><li data-t="d1">Откройте ссылку в браузере.</li><li data-t="d2">Нажмите меню (⋮) вверху справа.</li><li data-t="d3">Выберите «Добавить на главный экран» или «Установить приложение».</li></ol>
+<h3 data-t="hUse">Как пользоваться</h3><ul id="uselist"><li><b>Станция</b><span>Нажмите на станцию в списке — она сразу заиграет.</span></li><li><b>★</b><span>Звёздочка добавляет станцию в избранное.</span></li><li><b>Сюрприз</b><span>Включает случайную популярную станцию.</span></li><li><b>Ночь</b><span>Большие часы для тумбочки, экран не гаснет.</span></li><li><b>☾</b><span>Таймер сна: нажимайте несколько раз — 15, 30, 60 или 90 минут.</span></li><li><b>DE / RU</b><span>Переключает язык.</span></li><li><b>↻</b><span>Проверяет обновления.</span></li></ul>
+<div class="hs"><button id="hshare"><svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span data-t="hShare">Отправить другу</span></button></div>
 <section class="about" aria-label="Über mich">
 <h2 data-t="a0">Hi, ich bin Dennis</h2>
 <p data-t="a1">Inhaber von Hermann'S Repair in Bremen. Tagsüber repariere ich Handys, Tablets und Co., damit eure Geräte länger leben statt im Müll zu landen.</p>
@@ -257,10 +257,12 @@ body.playing .st.on .eq{display:flex}
 <div class="nmid" id="nmid"><div id="nclock"></div><div id="ndate"></div>
 <div class="ncard"><div class="logo" id="nlogo">♪</div><div class="t"><div id="nname"></div><div class="nstat"><span class="eq"><i></i><i></i><i></i></span><span id="nstatus"></span></div></div></div></div>
 <div class="nctl"><button class="sk" id="nprev" aria-label="‹"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="nplay" aria-label="Играть"></button><button class="sk" id="nnext" aria-label="›"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-<div class="nhint" data-t="dimHint"></div>
+<div class="nhint" data-t="dimHint">Коснитесь экрана, чтобы приглушить</div>
 </div>
 
 <script>
+function showErr(x){try{const m=(x&&(x.message||x.reason&&x.reason.message))||String(x);let b=document.getElementById('errbar');if(!b){b=document.createElement('div');b.id='errbar';b.style.cssText='position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:99;background:#b3261e;color:#fff;padding:10px 14px;border-radius:14px;font:13px/1.35 -apple-system,sans-serif';b.onclick=()=>b.remove();document.body.appendChild(b)}b.textContent='Fehler: '+m}catch(e){}}
+window.addEventListener('error',e=>showErr(e.error||e.message));
 {
 const MIRRORS=['https://de1.api.radio-browser.info','https://de2.api.radio-browser.info','https://fi1.api.radio-browser.info','https://all.api.radio-browser.info'];
 const L={ru:{title:'Калинка',share:'Поделиться',upd:'Обновить',timer:'Таймер сна',other:'Deutsch',updAvail:'Доступна новая версия',updNow:'Обновить',choose:'Выберите станцию',tapList:'Нажмите на станцию в списке',play:'Играть',stop:'Стоп',search:'Поиск станции',ver:'Версия',radio:'радио',addFav:'В избранное',emptyFav:'Здесь пока пусто. Нажмите на звёздочку у станции, чтобы добавить её в избранное.',emptyShort:'Здесь пока пусто.',none:'Ничего не найдено.',offline:'Нет связи с интернетом. Попробуйте ещё раз позже.',connecting:'Подключение…',failed:'Не удалось включить. Попробуйте другую станцию.',stopped:'Остановлено',onair:'В эфире',loading:'Загрузка…',unavailable:'Станция недоступна. Выберите другую.',min:'мин',timerOff:'Таймер выключен',latest:'Установлена последняя версия',noNet:'Нет связи с интернетом',copied:'Ссылка скопирована',instQ:'Установите Калинку как приложение',instHow:'Как?',howto:'Как установить и пользоваться',hTitle:'Как пользоваться Калинкой',hLead:'Бесплатное русское радио без рекламы. Установка займёт меньше минуты.',hIos:'Установка на iPhone',i1:'Откройте ссылку в Safari.',i2:'Нажмите внизу кнопку «Поделиться» (квадрат со стрелкой вверх).',i3:'Выберите «На экран „Домой“».',i4:'Нажмите «Добавить» — Калинка появится как обычное приложение.',hAnd:'Установка на Android',d1:'Откройте ссылку в браузере.',d2:'Нажмите меню (⋮) вверху справа.',d3:'Выберите «Добавить на главный экран» или «Установить приложение».',hUse:'Как пользоваться',hShare:'Отправить другу',
@@ -561,17 +563,18 @@ $('list').addEventListener('keydown',e=>{if(e.key==='ArrowRight')page(1);if(e.ke
 function applyLang(){
   document.documentElement.lang=lang;
   document.title=T('title')+(lang==='ru'?' Радио':' Radio');
-  document.querySelectorAll('[data-t]').forEach(e=>{if(e.id==='nowName'&&cur)return;e.textContent=T(e.dataset.t)});
+  document.querySelectorAll('[data-t]').forEach(e=>{try{if(e.id==='nowName'&&cur)return;const v=T(e.dataset.t);if(typeof v==='string')e.textContent=v}catch(x){}});
   document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',T(e.dataset.ta)));
   document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=T(e.dataset.tp));
   $('langl').textContent=lang==='ru'?'DE':'RU';$('lang').setAttribute('aria-label',T('other'));
   $('ver').textContent=T('ver')+' '+VERSION;
   $('status').textContent=T(statusKey);if(msgKey)$('msg').textContent=T(msgKey);
   $('play').setAttribute('aria-label',T(audio.paused?'play':'stop'));
-  renderTabs();render();renderUse();if(!$('nightv').hidden){tick();syncNight()}
+  for(const f of [renderTabs,render,renderUse]){try{f()}catch(x){showErr(x)}}
+  try{if(!$('nightv').hidden){tick();syncNight()}}catch(x){}
 }
 $('lang').addEventListener('click',()=>{lang=lang==='ru'?'de':'ru';save('radio.lang',lang);applyLang()});
-applyLang();
+try{applyLang()}catch(x){showErr(x)}
 setBtn(false);
 if(cur){setNow();setStatus('tapPlay')}
 show();
